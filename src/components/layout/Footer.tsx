@@ -20,7 +20,7 @@ export function Footer() {
       <div className="container-site grid gap-8 py-10 sm:grid-cols-2 sm:gap-10 sm:py-14 xl:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
         <div className="min-w-0">
           <Link href="/" className="flex items-center gap-3" aria-label="Four Square Properties & Finance Services - Home">
-            <span className="relative block shrink-0 h-12 w-28 sm:h-14 sm:w-32 md:h-16 md:w-36 lg:h-18 lg:w-40 xl:h-20 xl:w-44">
+            <span className="relative block shrink-0 h-12 w-28 sm:h-14 sm:w-32 md:h-16 md:w-36 lg:h-18 lg:w-40 xl:h-20 xl:w-44 bg-white rounded-sm p-2">
               <Image
                 src="/logo.png"
                 alt="Four Square Properties & Finance Services"
@@ -29,7 +29,6 @@ export function Footer() {
                 className="object-contain"
               />
             </span>
-            <strong className="text-lg font-bold leading-tight sm:text-xl md:text-2xl">{brand.shortName}</strong>
           </Link>
           <p className="mt-4 max-w-sm text-sm text-white/75">{brand.description}</p>
           <div className="mt-5 flex gap-3">
