@@ -46,7 +46,7 @@ export function Header() {
     >
       <div className="container-site relative flex items-center justify-between py-2 sm:gap-4 sm:py-3">
         <Link href="/" className="flex-1 min-w-0 flex items-center justify-center sm:flex-none sm:w-auto sm:max-w-none" aria-label="Four Square Properties & Finance Services - Home">
-          <span className="relative block aspect-[982/398] max-h-[150px] w-full sm:aspect-auto sm:h-14 sm:w-40 md:h-16 md:w-44 lg:h-16 lg:w-44 xl:h-18 xl:w-48">
+          <span className="relative block aspect-[982/398] max-h-[120px] w-full sm:aspect-auto sm:h-14 sm:w-40 md:h-16 md:w-44 lg:h-16 lg:w-44 xl:h-18 xl:w-48">
             <Image
               src="/logo.png"
               alt="Four Square Properties & Finance Services"
