@@ -6,7 +6,7 @@ export function ProfileClient() {
   return (
     <article className="container-site py-12">
       <p className="eyebrow">Founder Profile</p>
-      <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl">
+      <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">
         Pramod Kumar Bharti
       </h1>
       <p className="mt-2 text-lg text-primary font-semibold">
@@ -15,7 +15,7 @@ export function ProfileClient() {
 
       <section className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-6">
-          <div className="card p-6">
+          <div className="card p-5 sm:p-6">
             <h2 className="text-xl font-semibold text-navy">Professional Profile</h2>
             <p className="mt-4 text-muted leading-relaxed">
               Pramod Kumar Bharti is the Founder of Four Square Properties & Finance Services, a real estate and
@@ -34,7 +34,7 @@ export function ProfileClient() {
             </p>
           </div>
 
-          <div className="card p-6">
+          <div className="card p-5 sm:p-6">
             <h2 className="text-xl font-semibold text-navy">Education & Credentials</h2>
             <ul className="mt-4 space-y-3 text-muted">
               <li className="flex items-start gap-3">
@@ -64,7 +64,7 @@ export function ProfileClient() {
             </ul>
           </div>
 
-          <div className="card p-6">
+          <div className="card p-5 sm:p-6">
             <h2 className="text-xl font-semibold text-navy">Areas of Expertise</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {[
@@ -89,7 +89,7 @@ export function ProfileClient() {
         </div>
 
         <div className="space-y-6">
-          <div className="card p-6">
+          <div className="card p-5 sm:p-6">
             <h2 className="text-xl font-semibold text-navy">Contact Information</h2>
             <div className="mt-4 space-y-4 text-muted">
               <p className="flex items-center gap-2">
@@ -98,7 +98,7 @@ export function ProfileClient() {
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z" />
                   </svg>
                 </span>
-                <span>{contact.phoneDisplay}</span>
+                <span className="min-w-0 break-words [overflow-wrap:anywhere]">{contact.phoneDisplay}</span>
               </p>
               <p className="flex items-center gap-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -107,7 +107,7 @@ export function ProfileClient() {
                     <path d="M4 7l8 6 8-6" />
                   </svg>
                 </span>
-                <span>{contact.email}</span>
+                <span className="min-w-0 break-words [overflow-wrap:anywhere]">{contact.email}</span>
               </p>
               <p className="flex items-start gap-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary mt-0.5">
@@ -116,12 +116,12 @@ export function ProfileClient() {
                     <circle cx="12" cy="10" r="2.2" />
                   </svg>
                 </span>
-                <span>{contact.address}</span>
+                <span className="min-w-0 break-words [overflow-wrap:anywhere]">{contact.address}</span>
               </p>
             </div>
           </div>
 
-          <div className="card p-6">
+          <div className="card p-5 sm:p-6">
             <h2 className="text-xl font-semibold text-navy">Download Profile</h2>
             <p className="mt-3 text-sm text-muted">
               Download the complete professional profile as a PDF document.
@@ -146,7 +146,7 @@ export function ProfileClient() {
             <p className="mt-3 text-white/90">
               {brand.description}
             </p>
-            <p className="mt-3 text-sm text-white/70">
+            <p className="mt-3 break-words text-sm text-white/70 [overflow-wrap:anywhere]">
               {brand.website}
             </p>
           </div>

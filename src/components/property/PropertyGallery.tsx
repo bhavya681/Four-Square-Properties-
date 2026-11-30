@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IconChevron, IconClose } from "@/components/icons";
 import { SmartImage } from "@/components/ui/SmartImage";
 import type { PropertyImage } from "@/lib/types";
@@ -9,6 +9,15 @@ export function PropertyGallery({ images, title }: { images: PropertyImage[]; ti
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const current = images[index];
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   function prev() {
     setIndex((value) => (value === 0 ? images.length - 1 : value - 1));
@@ -74,7 +83,7 @@ export function PropertyGallery({ images, title }: { images: PropertyImage[]; ti
         </div>
       ) : null}
       {open ? (
-        <div className="fixed inset-0 z-50 flex flex-col bg-navy/95 p-4" role="dialog" aria-modal>
+        <div className="fixed inset-0 z-[100] flex flex-col bg-navy/95 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]" role="dialog" aria-modal>
           <div className="mb-3 flex justify-end">
             <button type="button" className="rounded-full bg-white p-2" onClick={() => setOpen(false)} aria-label="Close gallery">
               <IconClose />
@@ -88,10 +97,10 @@ export function PropertyGallery({ images, title }: { images: PropertyImage[]; ti
             />
             {images.length > 1 ? (
               <>
-                <button type="button" className="absolute left-2 rounded-full bg-white p-2" onClick={prev} aria-label="Previous image">
+                <button type="button" className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white p-2" onClick={prev} aria-label="Previous image">
                   <IconChevron className="rotate-180" />
                 </button>
-                <button type="button" className="absolute right-2 rounded-full bg-white p-2" onClick={next} aria-label="Next image">
+                <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white p-2" onClick={next} aria-label="Next image">
                   <IconChevron />
                 </button>
               </>

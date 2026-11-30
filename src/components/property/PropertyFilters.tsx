@@ -24,7 +24,7 @@ export function PropertyFilters({
 
   return (
     <div className="card p-4 sm:p-5">
-      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <label className="text-sm font-medium text-navy">
           Search
           <input
@@ -91,11 +91,11 @@ export function PropertyFilters({
           </select>
         </label>
       </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="text-sm font-medium text-navy">
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+          <label className="flex w-full flex-col gap-1 text-sm font-medium text-navy sm:w-auto sm:flex-row sm:items-center sm:gap-2">
             Sort
-            <select className="select mt-1 sm:mt-0 sm:ml-2" value={filters.sort} onChange={(e) => set("sort", e.target.value as Filters["sort"])}>
+            <select className="select w-full sm:w-auto" value={filters.sort} onChange={(e) => set("sort", e.target.value as Filters["sort"])}>
               <option value="recent">Recently added</option>
               <option value="price-asc">Price: low to high</option>
               <option value="price-desc">Price: high to low</option>
@@ -107,10 +107,10 @@ export function PropertyFilters({
         </div>
         <div className="flex items-center gap-2">
           <p className="text-sm text-muted">{count} {count === 1 ? "property" : "properties"}</p>
-          <button type="button" className={`btn ${view === "grid" ? "btn-navy" : "btn-outline"} px-3`} onClick={() => onView("grid")} aria-label="Grid view">
+          <button type="button" className={`btn min-h-11 min-w-11 px-0 ${view === "grid" ? "btn-navy" : "btn-outline"}`} onClick={() => onView("grid")} aria-label="Grid view">
             <IconGrid size={18} />
           </button>
-          <button type="button" className={`btn ${view === "list" ? "btn-navy" : "btn-outline"} px-3`} onClick={() => onView("list")} aria-label="List view">
+          <button type="button" className={`btn min-h-11 min-w-11 px-0 ${view === "list" ? "btn-navy" : "btn-outline"}`} onClick={() => onView("list")} aria-label="List view">
             <IconList size={18} />
           </button>
         </div>

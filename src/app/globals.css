@@ -36,9 +36,11 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-plus-jakarta), sans-serif;
@@ -70,20 +72,52 @@ img {
 }
 
 .container-site {
-  width: min(1400px, calc(100% - 3rem));
+  width: 100%;
+  max-width: 1400px;
   margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-site {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-site {
+    padding-inline: 2rem;
+  }
 }
 
 .container-wide {
   width: 100%;
 }
 
-.section {
-  padding: 5.5rem 0;
-}
+@layer components {
+  .section {
+    padding-block: 3.5rem;
+  }
 
-.section-tight {
-  padding: 3.5rem 0;
+  .section-tight {
+    padding-block: 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .section {
+      padding-block: 4.5rem;
+    }
+
+    .section-tight {
+      padding-block: 3.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 5.5rem;
+    }
+  }
 }
 
 .hero-bg {
@@ -98,7 +132,13 @@ img {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .eyebrow {
+    font-size: 0.875rem;
+  }
 }
 
 /* ---------- Buttons ---------- */
@@ -233,7 +273,7 @@ img {
   background: var(--navy);
   color: #fff;
   padding: 0.5rem 0.8rem;
-  z-index: 80;
+  z-index: 120;
   border-radius: 0 0 0.4rem 0.4rem;
 }
 

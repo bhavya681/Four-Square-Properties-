@@ -16,9 +16,9 @@ import { mapsSearchUrl, whatsappUrl, generalEnquiryMessage } from "@/lib/whatsap
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-line bg-navy text-white">
-      <div className="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
-        <div>
+    <footer className="mt-auto border-t border-line bg-navy pb-24 text-white">
+      <div className="container-site grid gap-8 py-10 sm:grid-cols-2 sm:gap-10 sm:py-14 xl:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
+        <div className="min-w-0">
           <Link href="/" className="flex items-center gap-3" aria-label="Four Square Properties & Finance Services - Home">
             <span className="relative block shrink-0 h-12 w-28 sm:h-14 sm:w-32 md:h-16 md:w-36 lg:h-18 lg:w-40 xl:h-20 xl:w-44">
               <Image
@@ -51,48 +51,48 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-white/80">Explore</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link className="hover:text-primary" href={link.href}>
+                <Link className="break-words [overflow-wrap:anywhere] hover:text-primary" href={link.href}>
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-white/80">Services</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             {serviceNav.map((link) => (
               <li key={link.href}>
-                <Link className="hover:text-primary" href={link.href}>
+                <Link className="break-words [overflow-wrap:anywhere] hover:text-primary" href={link.href}>
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
-        <div className="space-y-3 text-sm">
+        <div className="min-w-0 space-y-3 text-sm">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-white/80">Contact</h2>
           <p className="flex items-center gap-2">
             <IconPhone size={16} />
-            <a className="hover:text-primary" href={`tel:+${contact.phoneTel}`}>
+            <a className="break-words [overflow-wrap:anywhere] hover:text-primary" href={`tel:+${contact.phoneTel}`}>
               {contact.phoneDisplay}
             </a>
           </p>
           <p className="flex items-center gap-2">
             <IconMail size={16} />
-            <a className="hover:text-primary" href={`mailto:${contact.email}`}>
+            <a className="break-words [overflow-wrap:anywhere] hover:text-primary" href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
           </p>
           <p className="flex items-start gap-2">
             <IconPin size={16} className="mt-0.5" />
             <a
-              className="hover:text-primary"
+              className="break-words [overflow-wrap:anywhere] hover:text-primary"
               href={mapsSearchUrl(contact.mapsSearchQuery)}
               target="_blank"
               rel="noopener noreferrer"
@@ -101,7 +101,7 @@ export function Footer() {
             </a>
           </p>
           <p>
-            <a className="hover:text-primary" href={brand.website} target="_blank" rel="noopener noreferrer">
+            <a className="break-words [overflow-wrap:anywhere] hover:text-primary" href={brand.website} target="_blank" rel="noopener noreferrer">
               {brand.website}
             </a>
           </p>

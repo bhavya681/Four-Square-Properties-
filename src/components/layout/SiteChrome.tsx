@@ -1,7 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
-import { Chatbot } from "@/components/chat/Chatbot";
 import { ReraPopup } from "@/components/ui/ReraPopup";
 import { ContactPopup } from "@/components/ui/ContactPopup";
 import { TopNotificationBar } from "@/components/ui/TopNotificationBar";
@@ -11,7 +10,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     <>
       <TopNotificationBar />
       <Header />
-      <main id="main">{children}</main>
+      <main id="main" className="pb-24 sm:pb-0">{children}</main>
       <Footer />
       <WhatsAppButton />
       <ReraPopup />

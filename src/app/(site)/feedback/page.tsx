@@ -19,9 +19,9 @@ export default function FeedbackPage() {
   };
 
   return (
-    <article className="container-site py-10 px-4 sm:px-6 lg:px-8">
+    <article className="container-site py-10">
       <p className="eyebrow">Client Reviews</p>
-      <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl">
+      <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">
         Video Testimonials & Reviews
       </h1>
       <p className="mt-3 max-w-2xl text-muted">
@@ -138,16 +138,16 @@ export default function FeedbackPage() {
 
       {/* Video Modal - Improved Layout */}
       {selectedVideo && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/90 backdrop-blur-sm p-3 sm:p-4" onClick={() => setSelectedVideo(null)}>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-navy/90 p-3 backdrop-blur-sm sm:p-4" onClick={() => setSelectedVideo(null)}>
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="video-modal-title"
-            className="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-[0_24px_70px_rgba(15,45,74,0.4)] animate-slide-up flex flex-col max-h-[90vh] max-h-[90dvh]"
+            className="relative flex max-h-[min(92dvh,44rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-[0_24px_70px_rgba(15,45,74,0.4)] animate-slide-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Video Player - Fixed height ratio */}
-            <div className="relative aspect-video w-full flex-shrink-0 bg-black">
+            <div className="relative h-[min(56.25vw,45dvh)] w-full shrink-0 bg-black">
               <iframe
                 id="video-modal-title"
                 title={selectedVideo.title}
@@ -160,7 +160,7 @@ export default function FeedbackPage() {
             </div>
 
             {/* Content Area - Scrollable */}
-            <div className="p-4 sm:p-5 lg:p-6 flex-1 overflow-y-auto flex flex-col min-h-0">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4 sm:p-5 lg:p-6">
               {/* Header */}
               <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                 <div>
@@ -188,16 +188,16 @@ export default function FeedbackPage() {
                 </div>
                 <button
                   onClick={() => setSelectedVideo(null)}
-                  className="shrink-0 rounded-full bg-white/10 p-1.5 sm:p-2 text-white backdrop-blur-sm hover:bg-white/25 transition"
+                  className="shrink-0 rounded-full bg-sky-soft p-1.5 text-navy transition hover:bg-white sm:p-2"
                 >
                   <IconClose size={20} />
                 </button>
               </div>
 
               {/* Comments Section */}
-              <div className="border-t border-line pt-4 flex-1 overflow-y-auto">
+              <div className="border-t border-line pt-4">
                 <h4 className="font-semibold text-navy mb-3">Comments & Reviews</h4>
-                <div className="space-y-3 max-h-[40vh] overflow-y-auto pr-1">
+                <div className="max-h-[35dvh] space-y-3 overflow-y-auto pr-1">
                   {selectedVideo.comments.map((comment) => (
                     <div key={comment.id} className="flex gap-2.5">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">

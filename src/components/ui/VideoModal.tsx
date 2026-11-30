@@ -32,7 +32,7 @@ export function VideoModal({ open, onClose, videoId }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 backdrop-blur-sm p-4 sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-navy/60 p-4 backdrop-blur-sm sm:p-6"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -41,7 +41,7 @@ export function VideoModal({ open, onClose, videoId }: Props) {
         role="dialog"
         aria-modal="true"
         aria-label="Video player"
-        className="relative w-full max-w-4xl aspect-video rounded-2xl border border-line bg-white overflow-hidden shadow-[0_24px_70px_rgba(18,59,93,0.3)] animate-slide-up sm:max-w-[90vw] sm:max-h-[85vh]"
+        className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_70px_rgba(18,59,93,0.3)] animate-slide-up sm:max-w-[90vw]"
       >
         <button
           onClick={onClose}
@@ -50,14 +50,16 @@ export function VideoModal({ open, onClose, videoId }: Props) {
         >
           <IconClose size={22} />
         </button>
-        <iframe
-          className="w-full h-full"
-          src={src}
-          title={brand.name}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          loading="lazy"
-        />
+        <div className="h-[min(56.25vw,calc(100dvh-2rem))] w-full bg-black">
+          <iframe
+            className="h-full w-full"
+            src={src}
+            title={brand.name}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
       </div>
     </div>
   );

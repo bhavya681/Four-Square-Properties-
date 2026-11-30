@@ -8,12 +8,11 @@ import { brand } from "@/lib/config";
 
 export function ContactPopup() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   useEffect(() => {
-    setMounted(true);
-    const hasSeen = typeof window !== "undefined" && localStorage.getItem("contact-popup-seen");
+    const hasSeen = localStorage.getItem("contact-popup-seen");
     if (!hasSeen) {
       const t = setTimeout(() => {
+        if (document.querySelector('[role="dialog"], [aria-modal="true"]')) return;
         setOpen(true);
         localStorage.setItem("contact-popup-seen", "1");
       }, 5 * 60 * 1000);
@@ -40,10 +39,10 @@ export function ContactPopup() {
     };
   }, [open]);
 
-  if (!mounted || !open) return null;
+  if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-navy/55 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-navy/55 p-3 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
@@ -52,8 +51,7 @@ export function ContactPopup() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-popup-title"
-        className="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-line bg-white shadow-[0_24px_70px_rgba(18,59,93,0.3)] sm:max-h-[92vh] sm:rounded-2xl animate-slide-up"
-        style={{ maxHeight: "92vh", paddingBottom: "env(safe-area-inset-bottom)" }}
+        className="relative flex max-h-[min(92dvh,48rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_24px_70px_rgba(18,59,93,0.3)] animate-slide-up"
       >
         <div className="relative flex shrink-0 items-center gap-3 bg-gradient-to-r from-navy via-[#0f2d4a] to-[#25b8e8] px-5 py-4 text-white sm:px-6">
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '20px 20px' }} />
@@ -97,13 +95,13 @@ export function ContactPopup() {
             }
           }}
           renderActions={({ loading, done, onSubmit, onReset }) => (
-            <div className="sticky bottom-0 mt-4 flex flex-wrap gap-3 border-t border-line bg-white/95 px-1 py-3 backdrop-blur-sm">
+            <div className="sticky bottom-0 z-10 mt-4 flex flex-wrap gap-3 border-t border-line bg-white px-1 py-3 backdrop-blur-sm">
               {done ? (
                 <p className="flex w-full items-center gap-2 rounded-lg bg-sky px-3 py-2 text-sm text-navy">
                   <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
-                  Enquiry sent. We'll get back to you soon.
+                  Enquiry sent. We&apos;ll get back to you soon.
                 </p>
               ) : (
                 <>

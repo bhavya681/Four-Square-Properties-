@@ -40,24 +40,24 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b transition-colors ${
+      className={`sticky top-0 z-30 border-b transition-colors ${
         scrolled ? "border-line bg-white/95 shadow-sm backdrop-blur" : "border-transparent bg-white"
       }`}
     >
-      <div className="container-site flex items-center justify-between gap-4 py-3">
-        <Link href="/" className="flex min-w-0 items-center gap-3 w-full lg:w-auto" aria-label="Four Square Properties & Finance Services - Home">
-          <span className="relative block shrink-0 h-10 w-24 sm:h-12 sm:w-28 md:h-14 md:w-32 lg:h-16 lg:w-36 xl:h-18 xl:w-40 lg:flex-shrink-0">
+      <div className="container-site relative flex items-center justify-between py-2 sm:gap-4 sm:py-3">
+        <Link href="/" className="flex-1 min-w-0 flex items-center justify-center sm:flex-none sm:w-auto sm:max-w-none" aria-label="Four Square Properties & Finance Services - Home">
+          <span className="relative block aspect-[982/398] max-h-[150px] w-full sm:aspect-auto sm:h-14 sm:w-40 md:h-16 md:w-44 lg:h-16 lg:w-44 xl:h-18 xl:w-48">
             <Image
               src="/logo.png"
               alt="Four Square Properties & Finance Services"
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 768px) 112px, (max-width: 1024px) 128px, (max-width: 1280px) 144px, 160px"
-              className="object-contain"
+              sizes="(max-width: 640px) 100vw, (max-width: 768px) 300px, (max-width: 1024px) 320px, (max-width: 1280px) 320px, 360px"
+              className="object-contain object-center"
               priority
             />
           </span>
         </Link>
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-4 xl:flex 2xl:gap-6" aria-label="Primary">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -70,15 +70,15 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <a
-            className="btn border-2 border-[#25D366] bg-transparent text-[#25D366] hover:bg-[#25D366] hover:text-white"
+            className="btn btn-navy hidden 2xl:inline-flex"
             href={`tel:+${contact.phoneTel}`}
           >
             <IconPhone size={16} /> {contact.phoneDisplay}
           </a>
           <a
-            className="btn btn-primary"
+            className="btn btn-navy"
             href={whatsappUrl(generalEnquiryMessage())}
             target="_blank"
             rel="noopener noreferrer"
@@ -88,7 +88,7 @@ export function Header() {
 </div>
         <button
           type="button"
-          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#87CEEB] bg-transparent px-3 py-2 text-sm font-medium text-[#87CEEB] transition hover:bg-[#25D366] hover:text-white lg:hidden"
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border-2 border-[#87CEEB] bg-transparent px-3 py-2 text-sm font-medium text-[#87CEEB] transition hover:bg-[#25D366] hover:text-white sm:translate-y-0 xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-haspopup="true"
@@ -100,7 +100,7 @@ export function Header() {
         </button>
       </div>
       {open ? (
-        <div id="mobile-nav" className="border-t border-line bg-white lg:hidden">
+        <div id="mobile-nav" className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain border-t border-line bg-white xl:hidden">
           <nav className="container-site flex flex-col gap-3 py-4" aria-label="Mobile">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} className="py-1 font-medium text-navy">
@@ -123,7 +123,7 @@ export function Header() {
             </a>
             <div className="pt-2 border-t border-line mt-1">
               <p className="text-xs font-semibold text-muted mb-2">Follow our channels:</p>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1877F2] text-white"
                   href={socialLinks.facebook}

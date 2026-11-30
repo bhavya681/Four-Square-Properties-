@@ -31,7 +31,7 @@ export function AdminDashboard() {
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-navy">Demo dashboard</h1>
+          <h1 className="text-3xl font-bold text-navy sm:text-4xl">Demo dashboard</h1>
           <p className="text-sm text-muted">Property records persist in localStorage; uploads use IndexedDB.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -60,13 +60,13 @@ export function AdminDashboard() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold text-navy">Properties</h2>
           <input
-            className="input max-w-xs"
+            className="input w-full sm:w-auto sm:max-w-xs"
             placeholder="Search listings"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-line">
+        <div className="mt-4 hidden overflow-x-auto rounded-xl border border-line md:block">
           <table className="min-w-[720px] w-full text-left text-sm">
             <thead className="bg-sky text-navy">
               <tr>
@@ -120,6 +120,42 @@ export function AdminDashboard() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="mt-4 space-y-3 md:hidden">
+          {filtered.length === 0 ? <p className="text-sm text-muted">No listings match this search.</p> : null}
+          {filtered.map((property) => (
+            <div key={property.id} className="card p-4">
+              <p className="break-words font-medium text-navy [overflow-wrap:anywhere]">{property.title}</p>
+              <p className="break-words text-xs text-muted [overflow-wrap:anywhere]">{property.location}</p>
+              <p className="mt-2 text-sm font-semibold text-primary">{formatPrice(property.price, property.status)}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <label className="flex items-center gap-2 text-sm text-muted">
+                  <select
+                    className="select min-h-11"
+                    value={property.status}
+                    onChange={(e) => setStatus(property.id, e.target.value as "sale" | "rent")}
+                  >
+                    <option value="sale">Sale</option>
+                    <option value="rent">Rent</option>
+                  </select>
+                </label>
+                <label className="flex items-center gap-2 text-sm text-muted">
+                  <input
+                    type="checkbox"
+                    checked={property.featured}
+                    onChange={(e) => setFeatured(property.id, e.target.checked)}
+                    aria-label={`Feature ${property.title}`}
+                  />
+                  Featured
+                </label>
+              </div>
+              <div className="mt-3 flex flex-col gap-2">
+                <Link className="btn btn-outline w-full" href={`/properties/${property.slug}`}>Preview</Link>
+                <Link className="btn btn-outline w-full" href={`/admin/edit/${property.id}`}>Edit</Link>
+                <button type="button" className="btn btn-outline w-full" onClick={() => setDeleteId(property.id)}>Delete</button>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
       <section className="mt-10 grid gap-8 lg:grid-cols-2">

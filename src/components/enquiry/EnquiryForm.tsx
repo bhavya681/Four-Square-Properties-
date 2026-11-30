@@ -9,7 +9,6 @@ import {
   validateEnquiry,
   type EnquiryFormValues,
 } from "@/lib/validation";
-import { formEnquiryMessage, mailtoUrl, whatsappUrl } from "@/lib/whatsapp";
 
 const enquiryTypes = [
   "Buy a property",
@@ -66,7 +65,6 @@ export function EnquiryForm({
     setLoading(true);
     await new Promise((resolve) => setTimeout(resolve, 450));
     try {
-      const body = formEnquiryMessage({ ...values, propertyTitle });
       const formData = new FormData();
       formData.append("name", values.fullName.trim());
       formData.append("phone", values.phone.trim());
@@ -89,18 +87,17 @@ export function EnquiryForm({
         propertySlug,
       });
 
-    setLoading(false);
-    setDone(true);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("contact-popup-seen", "1");
+      setLoading(false);
+      setDone(true);
+      if (typeof window !== "undefined") {
+        localStorage.setItem("contact-popup-seen", "1");
+      }
+      onSuccess?.();
+      notify("Enquiry sent successfully. We'll get back to you soon.");
+    } catch {
+      setLoading(false);
+      notify("Failed to send enquiry. Please try again or call us directly.");
     }
-    onSuccess?.();
-    notify("Enquiry sent successfully. We'll get back to you soon.");
-  } catch (error) {
-    setLoading(false);
-    notify("Failed to send enquiry. Please try again or call us directly.");
-  }
-    notify("Enquiry sent successfully. We'll get back to you soon.");
   }
 
   function reset() {

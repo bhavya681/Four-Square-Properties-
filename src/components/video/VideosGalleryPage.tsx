@@ -35,7 +35,7 @@ export function VideosGalleryPage() {
             <div className="inline-flex items-center gap-2 rounded-full bg-red-600/20 border border-red-500/30 px-3.5 py-1 text-xs font-semibold text-red-400">
               <IconYouTube size={16} /> Official YouTube Video Showcase
             </div>
-            <h1 className="mt-4 text-3xl font-extrabold sm:text-5xl tracking-tight text-white leading-tight">
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white leading-tight sm:text-4xl lg:text-5xl">
               Property Walkthroughs &amp; Real Estate Guides
             </h1>
             <p className="mt-4 text-base sm:text-lg text-white/80 leading-relaxed">
@@ -74,7 +74,7 @@ export function VideosGalleryPage() {
       </section>
 
       {/* Main Content Area */}
-      <section className="section py-10 sm:py-14">
+      <section className="section">
         <div className="container-site">
           {/* Controls Bar: Search & Location Filter */}
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 border-b border-line pb-6">
@@ -125,7 +125,7 @@ export function VideosGalleryPage() {
           </div>
 
           {/* Results Header */}
-          <div className="mt-6 flex items-center justify-between">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-medium text-muted">
               Showing <span className="font-bold text-navy">{filteredVideos.length}</span> videos
               {activeFilter !== "All" && ` in ${activeFilter}`}
@@ -138,13 +138,13 @@ export function VideosGalleryPage() {
 
           {/* Videos Grid */}
           {filteredVideos.length > 0 ? (
-            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredVideos.map((video) => (
                 <VideoCard key={video.id} video={video} onSelect={setSelectedVideo} />
               ))}
             </div>
           ) : (
-            <div className="mt-12 rounded-2xl border border-dashed border-line bg-white p-12 text-center">
+            <div className="mt-12 rounded-2xl border border-dashed border-line bg-white p-6 text-center sm:p-12">
               <h3 className="text-lg font-bold text-navy">No matching videos found</h3>
               <p className="mt-2 text-sm text-muted">
                 Try searching for different terms or reset your filters.
@@ -162,7 +162,7 @@ export function VideosGalleryPage() {
           )}
 
           {/* Bottom Callout Banner */}
-          <div className="mt-16 rounded-2xl bg-gradient-to-r from-primary to-accent p-8 text-white shadow-card">
+          <div className="mt-16 rounded-2xl bg-gradient-to-r from-primary to-accent p-5 text-white shadow-card sm:p-8">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
                 <span className="text-xs uppercase font-bold tracking-wider text-white/80">

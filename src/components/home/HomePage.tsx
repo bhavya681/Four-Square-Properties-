@@ -40,10 +40,10 @@ export function HomePage() {
   return (
     <>
       <section className="hero-bg">
-        <div className="container-site grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20">
+        <div className="container-site grid items-center gap-8 py-12 md:grid-cols-2 md:gap-10 lg:py-20">
           <div>
             <p className="eyebrow">{brand.tagline}</p>
-            <h1 className="mt-3 max-w-xl text-3xl font-bold leading-tight text-navy sm:text-5xl">
+            <h1 className="mt-3 max-w-xl text-3xl font-bold leading-tight text-navy sm:text-4xl lg:text-5xl">
               {brand.heroHeading}
             </h1>
             <p className="mt-5 max-w-xl text-muted">{brand.description}</p>
@@ -103,14 +103,14 @@ export function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Featured properties</p>
-              <h2 className="mt-2 text-3xl font-bold text-navy">Sample listings in Palghar–Boisar</h2>
+              <h2 className="mt-2 text-2xl font-bold text-navy sm:text-3xl">Sample listings in Palghar–Boisar</h2>
               <p className="mt-2 max-w-2xl text-sm text-muted">{DEMO_NOTICE}</p>
             </div>
             <Link className="btn btn-outline" href="/properties">
               View all properties
             </Link>
           </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {featured.map((property) => (
               <PropertyCard key={property.id} property={property} />
             ))}
@@ -121,8 +121,8 @@ export function HomePage() {
       <section className="section bg-sky">
         <div className="container-site">
           <p className="eyebrow">Services</p>
-          <h2 className="mt-2 text-3xl font-bold text-navy">Guidance across property and finance</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <h2 className="mt-2 text-2xl font-bold text-navy sm:text-3xl">Guidance across property and finance</h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {services.map((service) => (
               <Link key={service.href} href={service.href} className="card p-6 hover:border-primary">
                 <service.icon className="text-primary" />
@@ -138,7 +138,7 @@ export function HomePage() {
         <div className="container-site grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="eyebrow">Why choose us</p>
-            <h2 className="mt-2 text-3xl font-bold text-navy">
+            <h2 className="mt-2 text-2xl font-bold text-navy sm:text-3xl">
               Making property decisions simple, transparent & reliable
             </h2>
             <div className="mt-6 space-y-4 text-muted">
@@ -163,7 +163,7 @@ export function HomePage() {
         <div className="container-site grid gap-8 lg:grid-cols-2">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-primary">About</p>
-            <h2 className="mt-2 text-3xl font-bold">Four Square Properties & Finance Services</h2>
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Four Square Properties &amp; Finance Services</h2>
             <p className="mt-4 text-white/80">
               Established to give clients clear, practical guidance for property and finance
               decisions, with {brand.experience} of experience and a client-focused approach across
@@ -184,8 +184,8 @@ export function HomePage() {
       <section className="section">
         <div className="container-site">
           <p className="eyebrow">Investment locations</p>
-          <h2 className="mt-2 text-3xl font-bold text-navy">Where clients typically look</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <h2 className="mt-2 text-2xl font-bold text-navy sm:text-3xl">Where clients typically look</h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {Object.entries(locationCopy).map(([key, location]) => (
               <article key={key} className="card overflow-hidden">
                 <SmartImage src={location.image} alt={location.alt} className="aspect-[16/8] w-full object-cover" />
@@ -205,8 +205,8 @@ export function HomePage() {
       <section className="section bg-sky">
         <div className="container-site">
           <p className="eyebrow">How it works</p>
-          <h2 className="mt-2 text-3xl font-bold text-navy">A straightforward path</h2>
-          <ol className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <h2 className="mt-2 text-2xl font-bold text-navy sm:text-3xl">A straightforward path</h2>
+          <ol className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {steps.map((step) => (
               <li key={step.n} className="card p-5">
                 <span className="text-sm font-bold text-primary">{step.n}</span>
@@ -223,11 +223,11 @@ export function HomePage() {
       <section className="section">
         <div className="container-site">
           <p className="eyebrow">Testimonials</p>
-          <h2 className="mt-2 text-3xl font-bold text-navy">Client feedback (placeholders)</h2>
+          <h2 className="mt-2 text-2xl font-bold text-navy sm:text-3xl">Client feedback (placeholders)</h2>
           <p className="mt-2 text-sm text-muted">
             These quotes are labelled placeholders. They are not real reviews.
           </p>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {testimonials.map((item) => (
               <figure key={item.id} className="card p-5">
                 <blockquote className="text-sm text-foreground">{item.quote}</blockquote>
@@ -245,7 +245,7 @@ export function HomePage() {
 
       <section className="section bg-gradient-to-r from-primary to-accent text-white">
         <div className="container-site flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <h2 className="text-3xl font-bold">Ready to find your next property?</h2>
+          <h2 className="text-2xl font-bold sm:text-3xl">Ready to find your next property?</h2>
           <div className="flex flex-wrap gap-3">
             <Link className="btn bg-black text-black hover:bg-gray-700" href="/properties">
               Explore properties

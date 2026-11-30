@@ -7,36 +7,34 @@ import { whatsappUrl, generalEnquiryMessage } from "@/lib/whatsapp";
 
 export function ReraPopup() {
   const [open, setOpen] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     function showPopup() {
+      if (typeof document !== "undefined" && document.querySelector('[role="dialog"], [aria-modal="true"]')) return;
       setOpen(true);
-      // Auto-hide after 8 seconds
-      setTimeout(() => setOpen(false), 8000);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = setTimeout(() => setOpen(false), 8000);
     }
 
-    // First popup after 5 minutes
-    timerRef.current = setTimeout(() => {
+    showTimerRef.current = setTimeout(() => {
       showPopup();
-      // Repeat every 5 minutes
-      timerRef.current = setInterval(() => {
-        showPopup();
-      }, 5 * 60 * 1000);
-    }, 5 * 60 * 1000);
+      intervalRef.current = setInterval(showPopup, 5 * 60 * 1000);
+    }, 45 * 1000);
 
     return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-        clearTimeout(timerRef.current);
-      }
+      if (showTimerRef.current) clearTimeout(showTimerRef.current);
+      if (intervalRef.current) clearInterval(intervalRef.current);
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     };
   }, []);
 
   if (!open) return null;
 
   return (
-    <div className="fixed bottom-24 left-1/2 z-50 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 animate-in fade-in slide-in-from-bottom-4 sm:bottom-28 sm:left-auto sm:right-6 sm:translate-x-0">
+    <div role="status" aria-live="polite" className="fixed bottom-24 left-1/2 z-[55] max-h-[calc(100dvh-8rem)] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 animate-slide-up overflow-y-auto sm:bottom-28 sm:left-auto sm:right-6 sm:translate-x-0">
       <div className="rounded-2xl border border-line bg-white p-4 shadow-card">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

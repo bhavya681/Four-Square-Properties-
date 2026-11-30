@@ -35,15 +35,15 @@ export function PropertyCard({
           {statusLabel(property.status)}
         </span>
       </Link>
-      <div className="flex flex-col gap-3 p-5">
+      <div className="flex min-w-0 flex-col gap-3 p-5">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             {propertyTypeLabel(property.type)} · {property.areaName}
           </p>
-          <h3 className="mt-1 text-lg font-semibold text-navy">
+          <h3 className="mt-1 break-words text-lg font-semibold text-navy [overflow-wrap:anywhere]">
             <Link href={href}>{property.title}</Link>
           </h3>
-          <p className="text-sm text-muted">{property.location}</p>
+          <p className="break-words text-sm text-muted [overflow-wrap:anywhere]">{property.location}</p>
         </div>
         <p className="text-xl font-semibold text-primary">{formatPrice(property.price, property.status)}</p>
         <p className="text-sm text-muted">
@@ -54,12 +54,12 @@ export function PropertyCard({
         {property.isSample ? (
           <p className="text-xs text-muted">Sample demonstration listing</p>
         ) : null}
-        <div className="mt-auto flex flex-wrap gap-2">
-          <Link href={href} className="btn btn-primary">
+        <div className="mt-auto flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <Link href={href} className="btn btn-primary w-full sm:w-auto">
             View details
           </Link>
           <a
-            className="btn btn-outline"
+            className="btn btn-outline w-full sm:w-auto"
             href={whatsappUrl(propertyEnquiryMessage(property.title, pageUrl))}
             target="_blank"
             rel="noopener noreferrer"

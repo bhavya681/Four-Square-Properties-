@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 
 type Toast = { id: number; message: string };
 type ToastContextValue = { notify: (message: string) => void };
@@ -9,9 +9,10 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const nextId = useRef(1);
 
   const notify = useCallback((message: string) => {
-    const id = Date.now();
+    const id = nextId.current++;
     setToasts((current) => [...current, { id, message }]);
     window.setTimeout(() => {
       setToasts((current) => current.filter((item) => item.id !== id));
@@ -23,7 +24,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className="pointer-events-none fixed bottom-24 right-4 z-50 flex w-[min(22rem,calc(100%-2rem))] flex-col gap-2">
+      <div className="pointer-events-none fixed right-3 top-24 z-[110] flex w-[min(22rem,calc(100%-1.5rem))] flex-col gap-2 sm:right-4 sm:top-20">
         {toasts.map((toast) => (
           <div
             key={toast.id}

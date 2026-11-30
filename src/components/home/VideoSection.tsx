@@ -18,13 +18,13 @@ export function VideoSection() {
       <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="flex h-6 items-center gap-1.5 rounded-full bg-red-600/10 px-2.5 text-xs font-bold text-red-600">
                 <IconYouTube size={14} /> Video Tours
               </span>
               <p className="eyebrow mb-0">Official YouTube Channel</p>
             </div>
-            <h2 className="mt-2 text-3xl font-bold text-navy">
+            <h2 className="mt-2 text-2xl font-bold text-navy sm:text-3xl">
               Property Walkthroughs &amp; Locality Guides
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-muted">
@@ -102,7 +102,7 @@ export function VideoSection() {
         </div>
 
         {/* Video Cards Grid */}
-        <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {homeVideos.map((video) => (
             <VideoCard key={video.id} video={video} onSelect={setSelectedVideo} />
           ))}
@@ -116,15 +116,15 @@ export function VideoSection() {
               We have {videos.length} detailed video walkthroughs covering Boisar, Palghar, and Tarapur.
             </p>
           </div>
-          <div className="flex gap-3">
-            <Link href="/videos" className="btn btn-navy shrink-0">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link href="/videos" className="btn btn-navy w-full sm:w-auto">
               Explore All Videos
             </Link>
             <a
               href={youtubeConfig.playlistUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn bg-red-600 hover:bg-red-700 text-white font-bold flex items-center gap-2 shrink-0 border-0 shadow-md shadow-red-600/20"
+              className="btn flex w-full items-center gap-2 border-0 bg-red-600 font-bold text-white shadow-md shadow-red-600/20 hover:bg-red-700 sm:w-auto"
             >
               <IconYouTube size={16} /> YouTube Playlist ↗
             </a>

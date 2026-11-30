@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { IconClose, IconSend } from "@/components/icons";
 import { useDemoStore } from "@/context/DemoStore";
@@ -23,6 +23,18 @@ export function Chatbot({
     if (onOpenChange) onOpenChange(value);
     else setInternalOpen(value);
   };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (onOpenChange) onOpenChange(false);
+      else setInternalOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onOpenChange]);
+
   const { properties } = useDemoStore();
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
@@ -75,7 +87,7 @@ export function Chatbot({
       ) : null}
       {open ? (
         <div
-          className="fixed inset-x-3 bottom-3 z-50 flex max-h-[min(36rem,calc(100vh-5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_20px_50px_rgba(18,59,93,0.18)] ring-1 ring-sky-soft/60 sm:inset-x-auto sm:right-4 sm:bottom-24 sm:w-[24rem]"
+          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] flex max-h-[min(36rem,calc(100dvh-5rem))] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_20px_50px_rgba(18,59,93,0.18)] ring-1 ring-sky-soft/60 sm:inset-x-auto sm:right-4 sm:bottom-24 sm:w-[24rem]"
           role="dialog"
           aria-label="Property Assistant"
         >
@@ -145,7 +157,7 @@ export function Chatbot({
             </div>
           </div>
           <form
-            className="flex gap-2 border-t border-line bg-sky-soft/40 p-3"
+            className="flex gap-2 border-t border-line bg-sky-soft/40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
             onSubmit={(event) => {
               event.preventDefault();
               if (!input.trim()) return;

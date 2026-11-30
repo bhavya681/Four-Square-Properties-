@@ -27,7 +27,7 @@ export function PropertyDetail({ slug }: { slug: string }) {
 
   return (
     <div className="container-site py-10">
-      <p className="text-sm text-muted">
+      <p className="break-words text-sm text-muted [overflow-wrap:anywhere]">
         <Link href="/properties">Properties</Link> / {property.title}
       </p>
       <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -37,8 +37,8 @@ export function PropertyDetail({ slug }: { slug: string }) {
             <p className="text-sm font-semibold uppercase tracking-wide text-accent">
               {statusLabel(property.status)} · {propertyTypeLabel(property.type)}
             </p>
-            <h1 className="mt-2 text-3xl font-bold text-navy">{property.title}</h1>
-            <p className="mt-1 text-muted">{property.location}</p>
+            <h1 className="mt-2 text-3xl font-bold text-navy break-words [overflow-wrap:anywhere] sm:text-4xl">{property.title}</h1>
+            <p className="mt-1 break-words text-muted [overflow-wrap:anywhere]">{property.location}</p>
             <p className="mt-4 text-2xl font-semibold text-primary">
               {formatPrice(property.price, property.status)}
             </p>
@@ -68,7 +68,7 @@ export function PropertyDetail({ slug }: { slug: string }) {
               <h2 className="text-xl font-semibold text-navy">Amenities</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {property.amenities.map((item) => (
-                  <li key={item} className="rounded-full bg-sky px-3 py-1 text-sm text-navy">
+                  <li key={item} className="max-w-full break-words rounded-full bg-sky px-3 py-1 text-sm text-navy [overflow-wrap:anywhere]">
                     {item}
                   </li>
                 ))}
@@ -85,7 +85,17 @@ export function PropertyDetail({ slug }: { slug: string }) {
           <section className="mt-10 lg:hidden">
             <h2 className="text-xl font-semibold text-navy">Enquire</h2>
             <div className="card mt-4 p-5">
-              <EnquiryForm propertyTitle={property.title} propertySlug={property.slug} />
+              <a
+                className="btn btn-primary w-full"
+                href={whatsappUrl(propertyEnquiryMessage(property.title, pageUrl))}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <IconWhatsApp size={18} /> WhatsApp enquiry
+              </a>
+              <div className="mt-5">
+                <EnquiryForm propertyTitle={property.title} propertySlug={property.slug} />
+              </div>
             </div>
           </section>
         </div>
@@ -119,16 +129,6 @@ export function PropertyDetail({ slug }: { slug: string }) {
           </div>
         </section>
       ) : null}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white p-3 lg:hidden">
-        <a
-          className="btn btn-primary w-full"
-          href={whatsappUrl(propertyEnquiryMessage(property.title, pageUrl))}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp enquiry
-        </a>
-      </div>
     </div>
   );
 }

@@ -49,14 +49,14 @@ export default function ServicesPage() {
   return (
     <div className="container-site py-12">
       <p className="eyebrow">Services</p>
-      <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl">How we can help</h1>
+      <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">How we can help</h1>
       <p className="mt-4 max-w-2xl text-muted">
         End-to-end assistance around search, evaluation, paperwork and finance conversations. Nothing
         here is a guarantee of legal clearance, loan sanction or investment performance.
       </p>
       <div className="mt-10 space-y-8">
         {services.map((service) => (
-          <section id={service.id} key={service.id} className="card scroll-mt-24 p-6">
+          <section id={service.id} key={service.id} className="card scroll-mt-24 p-5 sm:p-6">
             <h2 className="text-2xl font-semibold text-navy">{service.title}</h2>
             <p className="mt-3 text-muted">{service.help}</p>
             <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-accent">Typical process</h3>

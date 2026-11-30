@@ -24,7 +24,7 @@ export function PropertiesExplorer() {
   return (
     <div className="container-site py-10">
       <p className="eyebrow">Properties</p>
-      <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl">Explore sample listings</h1>
+      <h1 className="mt-2 text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">Explore sample listings</h1>
       <p className="mt-3 max-w-2xl text-muted">{DEMO_NOTICE}</p>
       <div className="mt-8">
         <PropertyFilters
@@ -48,7 +48,7 @@ export function PropertiesExplorer() {
           <p className="mt-2 text-sm text-muted">Clear filters or adjust price and location.</p>
         </div>
       ) : (
-        <div className={`mt-8 grid gap-6 ${view === "grid" ? "md:grid-cols-2 xl:grid-cols-3" : ""}`}>
+        <div className={`mt-8 grid gap-6 ${view === "grid" ? "sm:grid-cols-2 xl:grid-cols-3" : ""}`}>
           {visible.map((property) => (
             <PropertyCard key={property.id} property={property} layout={view} />
           ))}
