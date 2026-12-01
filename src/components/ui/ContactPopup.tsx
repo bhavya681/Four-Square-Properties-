@@ -1,30 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { IconClose } from "@/components/icons";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { brand } from "@/lib/config";
 
+const SUBMITTED_KEY = "contact-popup-submitted";
+const FIRST_SHOW_MS = 12_000;
+const REPEAT_MS = 5 * 60 * 1000;
+
 export function ContactPopup() {
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const hasSeen = localStorage.getItem("contact-popup-seen");
-    if (!hasSeen) {
-      const t = setTimeout(() => {
-        if (document.querySelector('[role="dialog"], [aria-modal="true"]')) return;
-        setOpen(true);
-        localStorage.setItem("contact-popup-seen", "1");
-      }, 5 * 60 * 1000);
-      return () => clearTimeout(t);
-    }
-  }, []);
+  const openRef = useRef(false);
 
   useEffect(() => {
-    if (open && typeof window !== "undefined") {
-      localStorage.setItem("contact-popup-seen", "1");
-    }
+    openRef.current = open;
   }, [open]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (localStorage.getItem(SUBMITTED_KEY) === "1") return;
+
+    const tryShow = () => {
+      if (openRef.current) return;
+      if (localStorage.getItem(SUBMITTED_KEY) === "1") return;
+      const otherModal = document.querySelector('[aria-modal="true"]:not(#contact-enquiry-dialog)');
+      if (otherModal) return;
+      setOpen(true);
+    };
+
+    const first = window.setTimeout(tryShow, FIRST_SHOW_MS);
+    const repeat = window.setInterval(tryShow, REPEAT_MS);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(repeat);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -48,6 +60,7 @@ export function ContactPopup() {
       }}
     >
       <div
+        id="contact-enquiry-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-popup-title"
@@ -91,7 +104,7 @@ export function ContactPopup() {
           onSuccess={() => {
             setOpen(false);
             if (typeof window !== "undefined") {
-              localStorage.setItem("contact-popup-seen", "1");
+              localStorage.setItem(SUBMITTED_KEY, "1");
             }
           }}
           renderActions={({ loading, done, onSubmit, onReset }) => (

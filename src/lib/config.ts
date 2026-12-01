@@ -7,7 +7,7 @@ export const brand = {
     "Four Square Properties & Finance Services is a professional real estate and finance consultancy serving Boisar, Tarapur, Palghar and surrounding areas, with a special focus on helping Mumbai clients invest confidently in Palghar–Boisar.",
   experience: "15+ years",
   website: "https://www.foursquareprofin.online/",
-  reraNumber: "MahaRERA A51700000001",
+  reraNumber: "MahaRERA A99000028409",
 } as const;
 
 export const socialLinks = {

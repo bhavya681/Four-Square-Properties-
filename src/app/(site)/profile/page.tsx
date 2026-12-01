@@ -1,4 +1,3 @@
-import { brand, contact } from "@/lib/config";
 import { ProfileClient } from "./ProfileClient";
 
 export const metadata = {

@@ -90,7 +90,7 @@ export function EnquiryForm({
       setLoading(false);
       setDone(true);
       if (typeof window !== "undefined") {
-        localStorage.setItem("contact-popup-seen", "1");
+        localStorage.setItem("contact-popup-submitted", "1");
       }
       onSuccess?.();
       notify("Enquiry sent successfully. We'll get back to you soon.");
